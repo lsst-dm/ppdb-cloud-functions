@@ -1,0 +1,13 @@
+[project]
+name = "load-sso"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "cloudevents",
+    "functions-framework",
+    "google-cloud-bigquery",
+    "lsst-dax-ppdb @ git+https://github.com/lsst/dax_ppdb@cloudrun-v3.2.0",
+]
+
+[tool.uv]
+package = false
