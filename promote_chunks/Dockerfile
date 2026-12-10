@@ -6,12 +6,17 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-COPY requirements.txt ./
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
 
-# Install Git to for dax-ppdb repository
+COPY pyproject.toml uv.lock ./
+
+ENV UV_PYTHON_DOWNLOADS=never
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Install Git for dax-ppdb repository
 RUN apt-get update && \
     apt-get install -y --no-install-recommends git && \
-    pip install --no-cache-dir -r requirements.txt && \
+    uv sync --locked --no-dev --no-cache && \
     apt-get purge -y --auto-remove git && \
     rm -rf /var/lib/apt/lists/*
 
