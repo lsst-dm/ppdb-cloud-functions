@@ -57,18 +57,20 @@ def promote_chunks():
         )
 
         # The changes export is on only when it's enabled.
-        changes_buckets = {}
+        changes_temp_bucket = None
+        changes_public_bucket = None
         if os.environ.get("PPDB_EXPORT_CHANGES_ENABLED", "false").lower() == "true":
-            changes_buckets = {
-                "changes_temp_bucket": os.environ["PPDB_EXPORT_CHANGES_TEMP_BUCKET"],
-                "changes_public_bucket": os.environ[
-                    "PPDB_EXPORT_CHANGES_PUBLIC_BUCKET"
-                ],
-            }
+            changes_temp_bucket = os.environ["PPDB_EXPORT_CHANGES_TEMP_BUCKET"]
+            changes_public_bucket = os.environ["PPDB_EXPORT_CHANGES_PUBLIC_BUCKET"]
 
         try:
             # Execute the promotion process.
-            promoter = ChunkPromoter(ppdb, logger, **changes_buckets)
+            promoter = ChunkPromoter(
+                ppdb,
+                logger,
+                changes_temp_bucket=changes_temp_bucket,
+                changes_public_bucket=changes_public_bucket,
+            )
             promoter.promote_chunks(promotable_chunks)
         except NoPromotableChunksError as e:
             # No promotable chunks were found. This is handled as an error
