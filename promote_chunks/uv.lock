@@ -1066,8 +1066,8 @@ wheels = [
 
 [[package]]
 name = "lsst-dax-ppdb"
-version = "30.2026.1460"
-source = { git = "https://github.com/lsst/dax_ppdb?rev=tickets%2FDM-57472#7712dd333e2324ab952ddbd799909be11552514b" }
+version = "30.2026.1461"
+source = { git = "https://github.com/lsst/dax_ppdb?rev=tickets%2FDM-57472#c186d453baa7b3336da86bb3902ea8125c7daca6" }
 dependencies = [
     { name = "aiohttp" },
     { name = "astropy" },
