@@ -22,6 +22,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import logging
+import os
 
 from lsst.dax.ppdb.bigquery import PpdbBigQuery
 from lsst.dax.ppdb.bigquery.chunk_promoter import (
@@ -55,9 +56,19 @@ def promote_chunks():
             chunk_count=chunk_count,
         )
 
+        # The changes export is on only when it's enabled.
+        changes_buckets = {}
+        if os.environ.get("PPDB_EXPORT_CHANGES_ENABLED", "false").lower() == "true":
+            changes_buckets = {
+                "changes_temp_bucket": os.environ["PPDB_EXPORT_CHANGES_TEMP_BUCKET"],
+                "changes_public_bucket": os.environ[
+                    "PPDB_EXPORT_CHANGES_PUBLIC_BUCKET"
+                ],
+            }
+
         try:
             # Execute the promotion process.
-            promoter = ChunkPromoter(ppdb, logger)
+            promoter = ChunkPromoter(ppdb, logger, **changes_buckets)
             promoter.promote_chunks(promotable_chunks)
         except NoPromotableChunksError as e:
             # No promotable chunks were found. This is handled as an error
