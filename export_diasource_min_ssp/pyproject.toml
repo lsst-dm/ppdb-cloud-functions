@@ -7,6 +7,7 @@ dependencies = [
     "functions-framework",
     "google-cloud-bigquery",
     "lsst-dax-ppdb @ git+https://github.com/lsst/dax_ppdb@ppdb-v1.0.1",
+    "lsst-dax-apdb @ git+https://github.com/lsst/dax_apdb@main",
 ]
 
 [tool.uv]

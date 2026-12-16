@@ -3,13 +3,13 @@ revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version < '3.14' and sys_platform == 'emscripten'",
@@ -1135,6 +1135,7 @@ dependencies = [
     { name = "cloudevents" },
     { name = "functions-framework" },
     { name = "google-cloud-bigquery" },
+    { name = "lsst-dax-apdb" },
     { name = "lsst-dax-ppdb" },
 ]
 
@@ -1143,13 +1144,14 @@ requires-dist = [
     { name = "cloudevents" },
     { name = "functions-framework" },
     { name = "google-cloud-bigquery" },
+    { name = "lsst-dax-apdb", git = "https://github.com/lsst/dax_apdb?rev=main" },
     { name = "lsst-dax-ppdb", git = "https://github.com/lsst/dax_ppdb?rev=ppdb-v1.0.1" },
 ]
 
 [[package]]
 name = "lsst-dax-apdb"
-version = "30.2026.4800"
-source = { registry = "https://pypi.org/simple" }
+version = "30.0.13rc6"
+source = { git = "https://github.com/lsst/dax_apdb?rev=main#73f31ff7f1b589b2c74570569ebe5394399f579e" }
 dependencies = [
     { name = "astropy" },
     { name = "lsst-felis" },
@@ -1162,10 +1164,6 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/db/94d8cae5a4606306d037837e33c57769535fdb14ff0a56a38ae2134c0219/lsst_dax_apdb-30.2026.4800.tar.gz", hash = "sha256:45cb78c19342825b2ba1377f69b3e03ce3b73ed48c7985532759f8a1f1728b49", size = 162032, upload-time = "2026-11-26T19:15:08.458Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/83/21/768aff75836ccfb98cf2cd0bc4f02c909c9b1054251d7ac6b7c29d04109b/lsst_dax_apdb-30.2026.4800-py3-none-any.whl", hash = "sha256:5c58e6f2bea0172d66ad7f188c9a317bfc672f8c211f6d3a5ab44e54f6c3765d", size = 202093, upload-time = "2026-11-26T19:15:06.883Z" },
 ]
 
 [[package]]
